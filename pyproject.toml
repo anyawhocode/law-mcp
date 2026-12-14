@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "family-law-mcp"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2,<2", "pypdf>=4"]
+
+[project.scripts]
+family-law-mcp = "family_law_mcp.server:main"
+family-law-ingest = "family_law_mcp.ingest:main"
+family-law-import = "family_law_mcp.import_upstream:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/family_law_mcp"]
