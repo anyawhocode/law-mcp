@@ -1,15 +1,15 @@
 # family-law-mcp
 
-MCP server with three tools: `list_acts`, `get_section`, `search`. It ships with HMA, HSA, HAMA, SMA, GWA and the Constitution, imported from GSMS-B/indian-legal-mcp. See `THIRD_PARTY_LICENSE`. The text is not verified against official sources.
+MCP server with three tools: `list_acts`, `get_section`, `search`. It ships with HMA, HSA, HAMA, SMA, GWA and the Constitution, imported from the dataset bundled in `upstream/indian-legal-mcp/` (see its `SOURCE.md` and `THIRD_PARTY_LICENSE`). The text is not verified against official sources.
 
 ## Add the missing Hindu Minority and Guardianship Act
 
 1. Save the official PDF as `pdfs/hmga.pdf` and fill in `as_on` in `pdfs/acts.json`.
 2. Run `uv run family-law-ingest pdfs/acts.json`.
 
-## Refresh from upstream
+## Rebuild from the bundled dataset
 
-Run `uv run family-law-import path/to/indian-legal-mcp`, then check sample sections against official text.
+Run `uv run family-law-import` (reads `upstream/indian-legal-mcp/` by default), then check sample sections against official text.
 
 ## Publish
 

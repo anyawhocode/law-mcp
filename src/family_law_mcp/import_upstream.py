@@ -5,8 +5,9 @@ from pathlib import Path
 from family_law_mcp.repository import DATA_FILE, Section
 from family_law_mcp.storage import save_merged
 
-UPSTREAM_URL = "https://github.com/GSMS-B/indian-legal-mcp/blob/main/data/raw"
-AS_ON = "Unverified: GSMS-B dataset snapshot of 2026-10-19"
+BUNDLED_DIR = Path(__file__).resolve().parents[2] / "upstream" / "indian-legal-mcp"
+UPSTREAM_URL = "https://github.com/anyawhocode/law-mcp/blob/main/upstream/indian-legal-mcp/data/raw"
+AS_ON = "Unverified: bundled dataset snapshot of 2026-10-19"
 ACTS = {
     "HMA": ("Hindu Marriage Act, 1955", "hindu_marriage_act_1955.json"),
     "HSA": ("Hindu Succession Act, 1956", "hindu_succession_act_1956.json"),
@@ -33,14 +34,14 @@ def constitution_articles(raw_dir: Path) -> list[Section]:
     return [
         Section("COI", "Constitution of India", item["article_number"], item["article_title"],
                 item["text"], f"{UPSTREAM_URL}/{CONSTITUTION_FILE}",
-                "1 May 2026, per GSMS-B dataset (unverified)")
+                "1 May 2026, per bundled dataset (unverified)")
         for item in map(json.loads, filter(str.strip, lines))
     ]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Import family law text from a GSMS-B/indian-legal-mcp clone.")
-    parser.add_argument("repository", type=Path)
+    parser = argparse.ArgumentParser(description="Import family law text from the bundled dataset in upstream/indian-legal-mcp.")
+    parser.add_argument("repository", type=Path, nargs="?", default=BUNDLED_DIR)
     parser.add_argument("--output", type=Path, default=DATA_FILE)
     args = parser.parse_args()
     raw_dir = args.repository / "data" / "raw"
